@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>침체 때 줄이는 소비</title>
+<meta name="claude:search" content="미국 침체기에 소비자가 어떤 품목을 줄였는지 보여 주는 한 장짜리 자료다. 2007년에서 2009년까지 품목별 실질 소비 증감률 막대 그림, 세 번의 침체 비교 표, 화장품의 위치와 주의 사항이 있다. 불황 소비, 립스틱 효과, 경기 방어 소비재 자료로도 부른다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* 한 열 문서. 답 먼저, 그림 하나, 표 하나. 줄어든 것은 붉은 갈색, 늘어난 것은 청록, 화장품만 짙은 남색으로 표시 */
+  --bg: #f4f6f7; --panel: #ffffff; --ink: #18232b; --muted: #5d6b75; --line: #d7dee3;
+  --down: #b4532f; --up: #2f8577; --focus: #1f3fa8; --focus-bg: #e8edfb;
+  --font: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12181d; --panel: #1a2229; --ink: #e6edf1; --muted: #9aa8b2; --line: #2e3a43;
+    --down: #e08a63; --up: #5cc0ae; --focus: #9db4ff; --focus-bg: #212c4d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12181d; --panel: #1a2229; --ink: #e6edf1; --muted: #9aa8b2; --line: #2e3a43;
+  --down: #e08a63; --up: #5cc0ae; --focus: #9db4ff; --focus-bg: #212c4d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.65; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 18px 56px; display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 1.7rem; line-height: 1.3; margin: 0; font-weight: 700; text-wrap: balance; }
+h2 { font-size: 1.15rem; margin: 0 0 10px; font-weight: 600; text-wrap: balance; }
+p { margin: 0 0 8px; max-width: 65ch; }
+.sub { color: var(--muted); font-size: 0.92rem; }
+.answer { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--focus); border-radius: 6px; padding: 16px 18px; }
+.answer ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; }
+.scroll { overflow-x: auto; }
+svg { width: 100%; min-width: 520px; height: auto; display: block; font-family: var(--font); }
+.grid { stroke: var(--line); stroke-width: 1; }
+.grid.zero { stroke: var(--muted); }
+.tick { fill: var(--muted); font-size: 11px; }
+.lab { fill: var(--ink); font-size: 12.5px; }
+.val { fill: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.bar.down { fill: var(--down); } .bar.up { fill: var(--up); }
+.bar.total { fill: var(--muted); } .bar.focus { fill: var(--focus); }
+.lab.focus, .val.focus { fill: var(--focus); font-weight: 700; }
+.lab.total { font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.k-down { background: var(--down); } .k-up { background: var(--up); } .k-focus { background: var(--focus); } .k-total { background: var(--muted); }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th[scope="row"], thead th:first-child { text-align: left; font-weight: 500; }
+thead th { color: var(--muted); font-weight: 500; font-size: 0.85rem; }
+td.neg { color: var(--down); } td.pos { color: var(--up); }
+tr.focus { background: var(--focus-bg); } tr.focus th { color: var(--focus); font-weight: 700; }
+ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; max-width: 65ch; }
+.warn { border-left: 4px solid var(--down); }
+footer { color: var(--muted); font-size: 0.85rem; }
+footer a { color: var(--focus); }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>침체 때 소비자는 무엇을 줄이는가</h1>
+  <p class="sub">미국 품목별 실질 소비, 세 번의 침체. 기준 자료: 미국 경제분석국 연간 통계. 조회일 2026년 12월 12일.</p>
+</header>
+
+<div class="answer">
+  <ol>
+    <li>비싸고 미룰 수 있는 것부터 줄인다. 신차, 보석, 가구가 가장 크게 줄었다.</li>
+    <li>싸고 매일 쓰는 것은 거의 줄이지 않는다. 화장품이 든 개인관리용품은 금융위기 2년 동안 0.4% 늘었다.</li>
+    <li>크게 줄인 품목은 회복도 느리다. 신차와 보석은 2년 뒤에도 이전 수준의 83~85%였다.</li>
+  </ol>
+</div>
+
+<section>
+  <h2>금융위기 때 줄인 순서 (2007년 → 2009년)</h2>
+  <p class="sub">물가를 뺀 물량 기준이다. 2년 동안의 증감률이다.</p>
+  <div class="scroll">
+<svg viewBox="0 0 720 618" role="img" aria-label="2007년에서 2009년까지 품목별 실질 소비 증감률 막대 그림">
+<line class="grid" x1="190.0" y1="24" x2="190.0" y2="612"/>
+<text class="tick" x="190.0" y="16" text-anchor="middle">-30%</text>
+<line class="grid" x1="315.0" y1="24" x2="315.0" y2="612"/>
+<text class="tick" x="315.0" y="16" text-anchor="middle">-20%</text>
+<line class="grid" x1="440.0" y1="24" x2="440.0" y2="612"/>
+<text class="tick" x="440.0" y="16" text-anchor="middle">-10%</text>
+<line class="grid zero" x1="565.0" y1="24" x2="565.0" y2="612"/>
+<text class="tick" x="565.0" y="16" text-anchor="middle">0%</text>
+<text class="lab down" x="180" y="47" text-anchor="end">신차</text>
+<rect class="bar down" x="207.0" y="37" width="358.0" height="14" rx="2"/>
+<text class="val down" x="571.0" y="48" text-anchor="start">-28.6%</text>
+<text class="lab down" x="180" y="71" text-anchor="end">보석·시계</text>
+<rect class="bar down" x="327.2" y="61" width="237.8" height="14" rx="2"/>
+<text class="val down" x="321.2" y="72" text-anchor="end">-19.0%</text>
+<text class="lab down" x="180" y="95" text-anchor="end">가구·실내장식</text>
+<rect class="bar down" x="353.7" y="85" width="211.3" height="14" rx="2"/>
+<text class="val down" x="347.7" y="96" text-anchor="end">-16.9%</text>
+<text class="lab down" x="180" y="119" text-anchor="end">교통 서비스</text>
+<rect class="bar down" x="432.5" y="109" width="132.5" height="14" rx="2"/>
+<text class="val down" x="426.5" y="120" text-anchor="end">-10.6%</text>
+<text class="lab down" x="180" y="143" text-anchor="end">가전</text>
+<rect class="bar down" x="438.7" y="133" width="126.3" height="14" rx="2"/>
+<text class="val down" x="432.7" y="144" text-anchor="end">-10.1%</text>
+<text class="lab down" x="180" y="167" text-anchor="end">기타 내구재</text>
+<rect class="bar down" x="478.3" y="157" width="86.7" height="14" rx="2"/>
+<text class="val down" x="472.3" y="168" text-anchor="end">-6.9%</text>
+<text class="lab down" x="180" y="191" text-anchor="end">반려동물</text>
+<rect class="bar down" x="480.1" y="181" width="84.9" height="14" rx="2"/>
+<text class="val down" x="474.1" y="192" text-anchor="end">-6.8%</text>
+<text class="lab down" x="180" y="215" text-anchor="end">의류·신발</text>
+<rect class="bar down" x="489.1" y="205" width="75.9" height="14" rx="2"/>
+<text class="val down" x="483.1" y="216" text-anchor="end">-6.1%</text>
+<text class="lab down" x="180" y="239" text-anchor="end">외식</text>
+<rect class="bar down" x="494.8" y="229" width="70.2" height="14" rx="2"/>
+<text class="val down" x="488.8" y="240" text-anchor="end">-5.6%</text>
+<text class="lab down" x="180" y="263" text-anchor="end">도박</text>
+<rect class="bar down" x="500.6" y="253" width="64.4" height="14" rx="2"/>
+<text class="val down" x="494.6" y="264" text-anchor="end">-5.2%</text>
+<text class="lab down" x="180" y="287" text-anchor="end">주류(집에서 마시는)</text>
+<rect class="bar down" x="506.5" y="277" width="58.5" height="14" rx="2"/>
+<text class="val down" x="500.5" y="288" text-anchor="end">-4.7%</text>
+<text class="lab down" x="180" y="311" text-anchor="end">통신</text>
+<rect class="bar down" x="508.7" y="301" width="56.3" height="14" rx="2"/>
+<text class="val down" x="502.7" y="312" text-anchor="end">-4.5%</text>
+<text class="lab down" x="180" y="335" text-anchor="end">휘발유·에너지</text>
+<rect class="bar down" x="522.8" y="325" width="42.2" height="14" rx="2"/>
+<text class="val down" x="516.8" y="336" text-anchor="end">-3.4%</text>
+<text class="lab down" x="180" y="359" text-anchor="end">식료품(집에서 먹는)</text>
+<rect class="bar down" x="535.6" y="349" width="29.4" height="14" rx="2"/>
+<text class="val down" x="529.6" y="360" text-anchor="end">-2.3%</text>
+<text class="lab down" x="180" y="383" text-anchor="end">항공</text>
+<rect class="bar down" x="539.2" y="373" width="25.8" height="14" rx="2"/>
+<text class="val down" x="533.2" y="384" text-anchor="end">-2.1%</text>
+<text class="lab down" x="180" y="407" text-anchor="end">여가용품·차량</text>
+<rect class="bar down" x="540.8" y="397" width="24.2" height="14" rx="2"/>
+<text class="val down" x="534.8" y="408" text-anchor="end">-1.9%</text>
+<text class="lab down" x="180" y="431" text-anchor="end">교육</text>
+<rect class="bar down" x="548.3" y="421" width="16.7" height="14" rx="2"/>
+<text class="val down" x="542.3" y="432" text-anchor="end">-1.3%</text>
+<text class="lab total" x="180" y="455" text-anchor="end">전체 소비</text>
+<rect class="bar total" x="550.5" y="445" width="14.5" height="14" rx="2"/>
+<text class="val total" x="544.5" y="456" text-anchor="end">-1.2%</text>
+<text class="lab down" x="180" y="479" text-anchor="end">여가 서비스</text>
+<rect class="bar down" x="554.8" y="469" width="10.2" height="14" rx="2"/>
+<text class="val down" x="548.8" y="480" text-anchor="end">-0.8%</text>
+<text class="lab focus" x="180" y="503" text-anchor="end">개인관리용품(화장품 포함)</text>
+<rect class="bar focus" x="565.0" y="493" width="5.6" height="14" rx="2"/>
+<text class="val focus" x="576.6" y="504" text-anchor="start">+0.4%</text>
+<text class="lab up" x="180" y="527" text-anchor="end">금융·보험</text>
+<rect class="bar up" x="565.0" y="517" width="17.8" height="14" rx="2"/>
+<text class="val up" x="588.8" y="528" text-anchor="start">+1.4%</text>
+<text class="lab up" x="180" y="551" text-anchor="end">의약품</text>
+<rect class="bar up" x="565.0" y="541" width="25.2" height="14" rx="2"/>
+<text class="val up" x="596.2" y="552" text-anchor="start">+2.0%</text>
+<text class="lab up" x="180" y="575" text-anchor="end">주거·공과금</text>
+<rect class="bar up" x="565.0" y="565" width="39.4" height="14" rx="2"/>
+<text class="val up" x="610.4" y="576" text-anchor="start">+3.2%</text>
+<text class="lab up" x="180" y="599" text-anchor="end">의료 서비스</text>
+<rect class="bar up" x="565.0" y="589" width="58.7" height="14" rx="2"/>
+<text class="val up" x="629.7" y="600" text-anchor="start">+4.7%</text>
+</svg>
+  </div>
+  <div class="legend">
+    <span><i class="k-down"></i>줄어듦</span><span><i class="k-up"></i>늘어남</span>
+    <span><i class="k-focus"></i>화장품이 든 품목</span><span><i class="k-total"></i>전체 소비</span>
+  </div>
+</section>
+
+<section>
+  <h2>세 번의 침체에서 반복됐는가</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>품목</th><th>1990 → 1991</th><th>2000 → 2001</th><th>2007 → 2009</th><th>2011년 수준<br>(2007년 = 100)</th></tr></thead>
+    <tbody><tr><th scope="row">신차</th><td class="neg">-19.3%</td><td class="pos">+9.8%</td><td class="neg">-28.6%</td><td>85</td></tr><tr><th scope="row">보석·시계</th><td class="neg">-3.3%</td><td class="neg">-3.2%</td><td class="neg">-19.0%</td><td>83</td></tr><tr><th scope="row">가구·실내장식</th><td class="neg">-3.6%</td><td class="pos">+4.2%</td><td class="neg">-16.9%</td><td>92</td></tr><tr><th scope="row">의류·신발</th><td class="pos">+0.1%</td><td class="pos">+0.9%</td><td class="neg">-6.1%</td><td>102</td></tr><tr><th scope="row">외식</th><td class="">+0.0%</td><td class="pos">+0.8%</td><td class="neg">-5.6%</td><td>99</td></tr><tr><th scope="row">식료품(집에서 먹는)</th><td class="neg">-0.1%</td><td class="pos">+1.4%</td><td class="neg">-2.3%</td><td>99</td></tr><tr><th scope="row">전체 소비</th><td class="pos">+0.2%</td><td class="pos">+2.5%</td><td class="neg">-1.2%</td><td>102</td></tr><tr class="focus"><th scope="row">개인관리용품(화장품 포함)</th><td class="neg">-0.7%</td><td class="pos">+2.7%</td><td class="pos">+0.4%</td><td>111</td></tr><tr><th scope="row">의약품</th><td class="pos">+2.2%</td><td class="pos">+8.7%</td><td class="pos">+2.0%</td><td>103</td></tr><tr><th scope="row">의료 서비스</th><td class="pos">+1.9%</td><td class="pos">+5.0%</td><td class="pos">+4.7%</td><td>108</td></tr></tbody>
+  </table>
+  </div>
+  <ul>
+    <li>보석·시계는 세 번 모두 줄었다. 의약품과 의료 서비스는 세 번 모두 늘었다.</li>
+    <li>2001년 침체는 얕았다. 무이자 할부 판매로 신차는 오히려 늘었다.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>화장품만 따로 보면</h2>
+  <ul>
+    <li>2009년 한 해는 2.0% 줄었다. 2010년에 5.1% 늘어 바로 회복했다. 같은 해 의류·신발은 5.0% 줄었다.</li>
+    <li>싼 제품은 늘고 비싼 제품은 줄었다. 로레알의 2009년 매출은 대중 제품 부문이 3.2% 늘었고 미용실용 부문이 3.3% 줄었다. 회사 전체는 1.1% 줄었다.</li>
+    <li>"불황에 립스틱이 더 팔린다"는 말은 자료로 확인되지 않는다. 2009년 미국 립스틱·립글로스 판매는 5.3% 줄었다(시장조사 회사 Kline, 기사 인용).</li>
+    <li>맞는 부분은 이것이다. 소비자는 화장품을 끊지 않고 더 싼 제품으로 옮긴다.</li>
+  </ul>
+</section>
+
+<section class="warn">
+  <h2>이 자료의 한계</h2>
+  <ul>
+    <li>개인관리용품은 화장품, 샴푸, 비누, 면도기의 합계다. 화장품만의 값이 아니다.</li>
+    <li>미국 전체의 평균이다. 소득 계층과 가격대에 따라 다르다.</li>
+    <li>최종 소비 자료다. 유통 회사의 주문은 재고 조정 때문에 더 크게 흔들린다.</li>
+    <li>물가와 금리가 함께 오른 침체(1974년, 1980~1982년)는 넣지 않았다.</li>
+    <li>그림에서 뺀 항목: 하위 품목과 겹치는 합계 세 개, 구성을 확인하지 못한 숙박, 30년간 계속 줄어든 담배.</li>
+    <li>이 자료는 매수·매도 신호가 아니다.</li>
+  </ul>
+</section>
+
+<footer>
+  출처: 미국 경제분석국(BEA) 품목별 실질 개인소비지출 물량 지수, 세인트루이스 연방준비은행 FRED 경유
+  (<a href="https://fred.stlouisfed.org/data/DOPCRA3A086NBEA">개인관리용품</a>,
+  <a href="https://fred.stlouisfed.org/data/DPCERA3A086NBEA">전체 소비</a>,
+  <a href="https://fred.stlouisfed.org/data/DNMVRA3A086NBEA">신차</a>,
+  <a href="https://fred.stlouisfed.org/data/DJRYRA3A086NBEA">보석·시계</a>).
+  로레알 값은 <a href="https://www.loreal.com/en/news/finance/2009-annual-results/">2009년 실적 발표</a>.
+  2009년·2010년 단년 값은 같은 통계의 실질 금액 계열로 계산했다.
+</footer>
+</main>
+</body>
+</html>
